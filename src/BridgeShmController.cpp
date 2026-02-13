@@ -162,6 +162,7 @@ class BridgeShmController : public SimpleController
         s_shm->servo_state[0][i] = 0x0000;
         s_shm->loopback[i] = 0;
       }
+      s_shm->ref_vc_mode[i] = 0;
     }
   }
 
@@ -191,6 +192,8 @@ class BridgeShmController : public SimpleController
       s_shm->torque_coef_inertia[i] = 0.0;
       s_shm->torque_coef_coulombfric[i] = 0.0;
       s_shm->torque_coef_viscousfric[i] = 0.0;
+
+      s_shm->cur_vc_mode[i] = s_shm->ref_vc_mode[i];
     }
     {
       const DeviceList<RateGyroSensor>& rateGyroSensors = robot->devices();
